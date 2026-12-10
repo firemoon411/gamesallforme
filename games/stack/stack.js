@@ -41,29 +41,21 @@
   const MAIN_H = 16;       // 主区域高
   const PILE_STEP = 0.42;  // 底部牌堆每张错开
 
+  // 第 1 关就是有一定难度的布局（原来的前三关太简单，已去掉）
   function levelParams(n) {
-    if (n === 1) return { types: 3, target: 18, maxLayers: 2, piles: 0, mix: 0 };
-    if (n === 2) return { types: 6, target: 54, maxLayers: 5, piles: 0, mix: 1 };
-    if (n === 3) return { types: 7, target: 75, maxLayers: 6, piles: 6, mix: 2 };
+    const m = n + 3;
     return {
-      types: Math.min(12, 4 + n),
-      target: Math.min(150, 75 + (n - 3) * 12),
-      maxLayers: Math.min(10, 4 + n),
-      piles: Math.min(12, 2 + n * 2),
-      mix: Math.min(4, 1 + Math.floor(n / 2)),
+      types: Math.min(12, 4 + m),
+      target: Math.min(150, 75 + (m - 3) * 12),
+      maxLayers: Math.min(10, 4 + m),
+      piles: Math.min(12, 2 + m * 2),
+      mix: Math.min(4, 1 + Math.floor(m / 2)),
     };
   }
 
   const OFFSETS = [[0, 0], [1, 1], [1, 0], [0, 1]];
 
-  function buildLayout(p, n) {
-    if (n === 1) {
-      // 第一关：固定的小布局，两层
-      const t = [];
-      for (const x of [3, 5, 7, 9]) for (const y of [5, 7, 9]) t.push({ x, y, z: 0 });
-      for (const x of [4, 6, 8]) for (const y of [6, 8]) t.push({ x, y, z: 1 });
-      return t;
-    }
+  function buildLayout(p) {
     const pileCount = p.piles - (p.piles % 2);
     const mainTarget = p.target - pileCount;
     const perLayer = Math.ceil(mainTarget / p.maxLayers * 1.4);
@@ -157,7 +149,7 @@
     level = n;
     localStorage.setItem(KEY, String(n));
     const p = levelParams(n);
-    const layout = buildLayout(p, n);
+    const layout = buildLayout(p);
     assignTypes(layout, p);
     H = p.piles ? MAIN_H + 2.8 : MAIN_H;
     tiles = layout.map((t, id) => ({ ...t, id, where: 'board' }));
