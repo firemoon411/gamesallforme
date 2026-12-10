@@ -1,0 +1,24 @@
+:root {
+  --bg: #f4f6fb; --card: #fff; --ink: #1f2937; --muted: #6b7280; --accent: #3b6ef5; --line: #dde3ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12151c; --card: #1b2029; --ink: #e6e9ef; --muted: #9aa3b2; --accent: #6f95ff; --line: #2c3340; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+.home { max-width: 720px; margin: 0 auto; padding: 40px 16px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
+.sub { margin: 6px 0 28px; color: var(--muted); }
+.games { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.card {
+  display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none;
+  transition: transform .15s, border-color .15s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.emoji { font-size: 34px; }
+.info { display: flex; flex-direction: column; gap: 4px; }
+.info small { color: var(--muted); }
