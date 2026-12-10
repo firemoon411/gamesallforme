@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>数独 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页数独小游戏：选择简单到专家四种难度，点格子填数字，可用笔记模式标注备选数字，每局有 3 次提示，并带计时和暂停。白底蓝色的 9×9 棋盘配数字键盘，支持深色模式。Sudoku puzzle game.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,7 +40,10 @@
         <div class="dialog">
           <h2 id="overlay-title"></h2>
           <p id="overlay-text"></p>
-          <button id="overlay-btn" type="button" class="btn primary"></button>
+          <div class="dialog-btns">
+            <button id="overlay-cancel" type="button" class="btn" hidden></button>
+            <button id="overlay-btn" type="button" class="btn primary"></button>
+          </div>
         </div>
       </div>
     </div>

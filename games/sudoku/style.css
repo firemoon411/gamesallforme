@@ -189,6 +189,8 @@ select {
   min-width: 220px;
 }
 .dialog h2 { margin: 0 0 8px; font-size: 22px; }
+.dialog-btns { display: flex; gap: 10px; justify-content: center; }
+.dialog-btns [hidden] { display: none; }
 .dialog p { margin: 0 0 16px; color: var(--muted); line-height: 1.7; }
 
 .tools {

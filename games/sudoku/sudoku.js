@@ -112,6 +112,7 @@
   const overlayTitle = $('#overlay-title');
   const overlayText = $('#overlay-text');
   const overlayBtn = $('#overlay-btn');
+  const cancelBtn = $('#overlay-cancel');
   const bestEl = $('#best');
 
   const cells = [];
@@ -222,7 +223,7 @@
   }
 
   function canEdit() {
-    return state && !state.done && !paused && selected >= 0 &&
+    return state && overlay.hidden && !state.done && !paused && selected >= 0 &&
       !state.puzzle[selected] && !state.hinted.includes(selected);
   }
 
@@ -311,19 +312,39 @@
   }
 
   // ---------- 弹层 ----------
-  let overlayAction = null;
-  function showOverlay(title, text, btn) {
+  let overlayOk = null;
+  let overlayCancel = null;
+  function showOverlay(title, text, btn, onOk, cancelText, onCancel) {
     overlayTitle.textContent = title;
     overlayText.innerHTML = text;
     overlayBtn.textContent = btn;
+    overlayOk = onOk || null;
+    overlayCancel = onCancel || null;
+    cancelBtn.hidden = !cancelText;
+    cancelBtn.textContent = cancelText || '';
     overlay.hidden = false;
   }
-  function hideOverlay() { overlay.hidden = true; }
+  function hideOverlay() { overlay.hidden = true; overlayOk = overlayCancel = null; }
   overlayBtn.addEventListener('click', () => {
-    if (paused) togglePause(false);
+    const ok = overlayOk;
+    if (ok) { hideOverlay(); ok(); }
+    else if (paused) togglePause(false);
     else if (state && state.done) newGame(diffSel.value);
     else hideOverlay();
   });
+  cancelBtn.addEventListener('click', () => {
+    const c = overlayCancel;
+    hideOverlay();
+    if (c) c();
+  });
+
+  // 有进行中的对局时，先在页面内确认
+  function confirmNewGame(message, onYes, onNo) {
+    const inProgress = state && !state.done && state.values.some((v, i) => v && !state.puzzle[i]);
+    if (!inProgress) { onYes(); return; }
+    if (paused) togglePause(false);
+    showOverlay('开始新游戏？', message, '确定', onYes, '取消', onNo);
+  }
 
   // ---------- 渲染 ----------
   function render() {
@@ -393,17 +414,12 @@
 
   // ---------- 事件 ----------
   $('#new-game').addEventListener('click', () => {
-    if (state && !state.done && state.values.some((v, i) => v && !state.puzzle[i]) &&
-        !confirm('当前对局还没完成，确定开始新的一局吗？')) return;
-    newGame(diffSel.value);
+    confirmNewGame('当前对局还没完成，确定开始新的一局吗？', () => newGame(diffSel.value));
   });
   diffSel.addEventListener('change', () => {
-    if (state && !state.done && state.values.some((v, i) => v && !state.puzzle[i]) &&
-        !confirm(`切换到「${DIFFICULTIES[diffSel.value].name}」将开始新的一局，确定吗？`)) {
-      diffSel.value = state.difficulty;
-      return;
-    }
-    newGame(diffSel.value);
+    confirmNewGame(`切换到「${DIFFICULTIES[diffSel.value].name}」将开始新的一局，确定吗？`,
+      () => newGame(diffSel.value),
+      () => { diffSel.value = state.difficulty; });
   });
   hintBtn.addEventListener('click', hint);
   noteBtn.addEventListener('click', () => { noteMode = !noteMode; render(); });
@@ -412,6 +428,7 @@
   pauseBtn.addEventListener('click', () => togglePause());
 
   document.addEventListener('keydown', (e) => {
+    if (!overlay.hidden && !paused) return;
     if (e.target.tagName === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
     if (/^[1-9]$/.test(k)) { input(+k); e.preventDefault(); return; }
