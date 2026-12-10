@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>叠叠消 · 小游戏合集</title>
+  <meta name="claude:search" content="叠叠消：一个网页堆叠消除小游戏。层层叠放的图形方块，只能点没被压住的方块，放进 7 格槽位，三个相同就消除，槽位满了就输。有撤销、移出、洗牌三种道具，关卡逐渐变难，手机可玩。Layered tile triple-matching game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>叠叠消</h1>
+      <button id="restart" type="button" class="btn small">↻ 重开</button>
+    </header>
+
+    <div class="status">
+      <span id="level-label" class="pill">第 1 关</span>
+      <span class="pill">剩余 <b id="left">0</b> 块</span>
+    </div>
+
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="方块堆"></div>
+    </section>
+
+    <section id="hold" class="hold" aria-label="移出区" hidden></section>
+
+    <section class="tray-wrap">
+      <div id="tray" class="tray" aria-label="槽位"></div>
+    </section>
+
+    <section class="tools" aria-label="道具">
+      <button type="button" class="tool" id="t-undo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>撤销<i class="badge" id="b-undo">2</i></button>
+      <button type="button" class="tool" id="t-out"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 11l6-6 6 6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>移出<i class="badge" id="b-out">1</i></button>
+      <button type="button" class="tool" id="t-shuffle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>洗牌<i class="badge" id="b-shuffle">1</i></button>
+    </section>
+
+    <p class="help">
+      点没被压住的方块（亮的那些），它会进入下方 7 格槽位；槽里凑齐 3 个相同的就会消除。
+      清空所有方块过关，槽位放满就失败。<br>
+      道具每关可用：撤销 2 次（拿回刚放进槽的方块）、移出 1 次（把槽里前 3 块挪到上方，之后可再点回来）、洗牌 1 次（打乱场上方块的图案）。
+    </p>
+
+    <div id="overlay" class="overlay" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+        <h2 id="dlg-title"></h2>
+        <p id="dlg-text"></p>
+        <div id="dlg-btns" class="dlg-btns"></div>
+      </div>
+    </div>
+  </main>
+  <script src="stack.js"></script>
+</body>
+</html>
