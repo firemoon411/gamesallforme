@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>方块消除 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页下落方块消除小游戏：移动和旋转下落的方块，填满一整行即可消除得分，等级越高下落越快。支持暂存、下一个预览、落点投影，键盘和触屏都能玩，支持深色模式。Falling block line-clearing game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>方块消除</h1>
+      <button id="pause" type="button" class="btn small">⏸ 暂停</button>
+    </header>
+
+    <section class="stage">
+      <aside class="side left">
+        <div class="panel">
+          <span class="label">暂存</span>
+          <canvas id="hold" width="80" height="80" aria-label="暂存方块"></canvas>
+        </div>
+        <div class="panel stat"><span class="label">分数</span><span id="score" class="value">0</span></div>
+        <div class="panel stat"><span class="label">最高</span><span id="best" class="value">0</span></div>
+      </aside>
+
+      <div class="board-wrap" id="board-wrap">
+        <canvas id="board" width="200" height="400" aria-label="游戏区域"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="dialog">
+            <h2 id="overlay-title">方块消除</h2>
+            <p id="overlay-text">填满一整行即可消除。<br>消除越多，得分越高。</p>
+            <button id="overlay-btn" type="button" class="btn primary">开始游戏</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side right">
+        <div class="panel">
+          <span class="label">下一个</span>
+          <canvas id="next" width="80" height="200" aria-label="下一个方块"></canvas>
+        </div>
+        <div class="panel stat"><span class="label">等级</span><span id="level" class="value">1</span></div>
+        <div class="panel stat"><span class="label">行数</span><span id="lines" class="value">0</span></div>
+      </aside>
+    </section>
+
+    <section class="pad" aria-label="触屏按键">
+      <button type="button" class="key" data-act="hold" aria-label="暂存">⇄<small>暂存</small></button>
+      <button type="button" class="key" data-act="left" aria-label="左移">◀</button>
+      <button type="button" class="key" data-act="rotate" aria-label="旋转">⟳</button>
+      <button type="button" class="key" data-act="right" aria-label="右移">▶</button>
+      <button type="button" class="key" data-act="soft" aria-label="加速下落">▼</button>
+      <button type="button" class="key wide" data-act="hard" aria-label="直接落下">⤓ 落下</button>
+    </section>
+
+    <p class="help">
+      键盘：← → 移动，↑ 或 X 顺时针旋转，Z 逆时针旋转，↓ 加速，空格直接落下，C 暂存，P / Esc 暂停。<br>
+      触屏：点棋盘旋转，左右滑动移动，下滑加速，快速下划直接落下；也可以用下方按键。
+    </p>
+  </main>
+  <script src="blocks.js"></script>
+</body>
+</html>
