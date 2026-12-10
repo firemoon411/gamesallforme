@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>数独 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页数独小游戏：选择简单到专家四种难度，点格子填数字，可用笔记模式标注备选数字，每局有 3 次提示，并带计时和暂停。白底蓝色的 9×9 棋盘配数字键盘，支持深色模式。Sudoku puzzle game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>数独</h1>
+    </header>
+
+    <section class="controls">
+      <label class="diff">
+        难度
+        <select id="difficulty">
+          <option value="easy">简单</option>
+          <option value="medium">中等</option>
+          <option value="hard">困难</option>
+          <option value="expert">专家</option>
+        </select>
+      </label>
+      <button id="new-game" type="button" class="btn">新游戏</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span class="label">用时</span><span id="timer" class="value">00:00</span></div>
+      <div class="stat"><span class="label">错误</span><span id="mistakes" class="value">0</span></div>
+      <div class="stat"><span class="label">最佳</span><span id="best" class="value">--:--</span></div>
+      <button id="pause" type="button" class="btn small">⏸ 暂停</button>
+    </section>
+
+    <div class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="数独棋盘"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="dialog">
+          <h2 id="overlay-title"></h2>
+          <p id="overlay-text"></p>
+          <div class="dialog-btns">
+            <button id="overlay-cancel" type="button" class="btn" hidden></button>
+            <button id="overlay-btn" type="button" class="btn primary"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="tools">
+      <button id="undo" type="button" class="tool"><span class="icon">↶</span>撤销</button>
+      <button id="erase" type="button" class="tool"><span class="icon">⌫</span>擦除</button>
+      <button id="notes" type="button" class="tool" aria-pressed="false"><span class="icon">✎</span>笔记<span class="toggle"></span></button>
+      <button id="hint" type="button" class="tool"><span class="icon">💡</span>提示<span id="hint-count" class="badge">3</span></button>
+    </section>
+
+    <section id="pad" class="pad" aria-label="数字键盘"></section>
+
+    <p class="help">
+      点格子后输入数字。打开「笔记」可标注备选数字。每局 3 次提示。<br>
+      键盘：1–9 填数，方向键移动，N 切换笔记，Backspace 擦除，Z 撤销，H 提示，空格暂停。
+    </p>
+  </main>
+  <script src="sudoku.js"></script>
+</body>
+</html>
