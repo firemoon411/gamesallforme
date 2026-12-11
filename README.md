@@ -1,5 +1,6 @@
 # gamesallforme
 
+https://firemoon411.github.io/gamesallforme/
 小游戏合集，纯静态网页（HTML / CSS / JavaScript），无需后端，可直接部署到 GitHub Pages 等静态托管。
 
 ## 游戏
