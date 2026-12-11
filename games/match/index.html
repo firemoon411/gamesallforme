@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>缤纷三消 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页三消小游戏（消消乐类）：交换相邻的几何图案，横竖连成三个及以上就消除，连锁消除、下落补充；四连生成横竖消除块、五连或 L/T 形生成炸弹。关卡有目标分数和步数限制，提示、无可消自动洗牌，最高分本地保存，鼠标点击/拖动、键盘和触屏都能玩，支持深色模式。Match-three puzzle.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>缤纷三消</h1>
+      <button id="restart" type="button" class="btn small">↻ 重来</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span class="label">关卡</span><span id="level" class="value">1</span></div>
+      <div class="stat"><span class="label">剩余步数</span><span id="moves" class="value">20</span></div>
+      <div class="stat"><span class="label">最高分</span><span id="best" class="value">0</span></div>
+      <button id="hint" type="button" class="stat hint"><span class="label">提示</span><span class="value">💡</span></button>
+      <div class="goal">
+        <div class="goal-text"><span>分数 <b id="score">0</b></span><span>目标 <b id="target">1000</b></span></div>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+      </div>
+    </section>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board" id="board" aria-label="游戏棋盘"></div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="dialog">
+          <h2 id="overlay-title">标题</h2>
+          <p id="overlay-text">说明</p>
+          <div class="dialog-btns">
+            <button id="overlay-alt" type="button" class="btn">取消</button>
+            <button id="overlay-btn" type="button" class="btn primary">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="help">
+      点一个图案再点相邻的图案，或者直接拖动，就能交换位置；横着或竖着连成 <b>3 个及以上</b>相同图案就会消除，上面的图案落下来补位，还能连锁。<br>
+      连成 4 个会留下一个<b>条纹块</b>（消除时清掉一整行或一整列），连成 5 个或拐成 L/T 形会留下<b>炸弹</b>（炸掉周围 3×3）。在步数用完前达到目标分数就过关。
+    </p>
+
+    <aside class="keys-help" aria-label="键盘和鼠标操作">
+      <h3>⌨️ 键盘 / 鼠标操作</h3>
+      <dl>
+        <dt>🖱 点两个相邻格</dt><dd>交换图案</dd>
+        <dt>🖱 按住拖向一边</dt><dd>和那边交换</dd>
+        <dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>移动光标</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>移动光标（另一套）</dd>
+        <dt><kbd>空格</kbd> <kbd>回车</kbd></dt><dd>选中，再按方向键交换</dd>
+        <dt><kbd>H</kbd></dt><dd>提示一步</dd>
+        <dt><kbd>R</kbd></dt><dd>重来本关</dd>
+        <dt><kbd>Esc</kbd></dt><dd>取消选中 / 关闭对话框</dd>
+      </dl>
+      <p>连成 4 个得条纹块（清一行或一列），5 个或 L/T 形得炸弹（炸 3×3）。连锁越多，每个图案得分越高；过关后剩余步数也会加分。</p>
+    </aside>
+  </main>
+  <script src="match.js"></script>
+</body>
+</html>
