@@ -409,7 +409,7 @@
 
   startLevel(level);
   over = true; render();
-  showDialog('叠叠消', '点亮着的方块放进槽位，凑齐 3 个相同就消除。清空全部方块过关，7 个格子放满就失败。', [
+  showDialog('堆叠三消', '点亮着的方块放进槽位，凑齐 3 个相同就消除。清空全部方块过关，7 个格子放满就失败。', [
     { text: level > 1 ? `继续第 ${level} 关` : '开始游戏', primary: true, act: () => { over = false; render(); } },
     ...(level > 1 ? [{ text: '从第 1 关开始', act: () => startLevel(1) }] : []),
   ]);
