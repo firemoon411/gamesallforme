@@ -26,7 +26,8 @@
   const pauseBtn = $('pause');
 
   function setupCanvas(cv, w, h) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    // 至少按 2 倍分辨率绘制：电脑布局下棋盘会放大显示，避免发糊
+    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
   }

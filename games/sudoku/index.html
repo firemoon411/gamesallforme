@@ -6,6 +6,8 @@
   <title>数独 · 小游戏合集</title>
   <meta name="claude:search" content="一个网页数独小游戏：选择简单到专家四种难度，点格子填数字，可用笔记模式标注备选数字，每局有 3 次提示，并带计时和暂停。白底蓝色的 9×9 棋盘配数字键盘，支持深色模式。Sudoku puzzle game.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
 </head>
 <body>
   <main class="app">
@@ -61,6 +63,19 @@
       点格子后输入数字。打开「笔记」可标注备选数字。每局 3 次提示。<br>
       键盘：1–9 填数，方向键移动，N 切换笔记，Backspace 擦除，Z 撤销，H 提示，空格暂停。
     </p>
+
+    <aside class="keys-help" aria-label="键盘操作">
+      <h3>⌨️ 键盘操作</h3>
+      <dl>
+        <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>填入数字</dd>
+        <dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>移动选中格</dd>
+        <dt><kbd>Backspace</kbd> <kbd>0</kbd></dt><dd>擦除</dd>
+        <dt><kbd>N</kbd></dt><dd>切换笔记</dd>
+        <dt><kbd>Z</kbd></dt><dd>撤销</dd>
+        <dt><kbd>H</kbd></dt><dd>提示（每局 3 次）</dd>
+        <dt><kbd>空格</kbd></dt><dd>暂停 / 继续</dd>
+      </dl>
+    </aside>
   </main>
   <script src="sudoku.js"></script>
 </body>

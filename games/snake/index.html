@@ -6,6 +6,8 @@
   <title>贪吃蛇 · 小游戏合集</title>
   <meta name="claude:search" content="一个网页贪吃蛇小游戏：控制小蛇吃果子变长，撞到自己（或墙）就结束。三档速度、可选穿墙模式、暂停、按难度保存最高分，键盘、滑动和屏幕方向键都能玩，支持深色模式。Snake game.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
 </head>
 <body>
   <main class="app">
@@ -65,7 +67,17 @@
       键盘：方向键或 WASD 转向，空格 / P / Esc 暂停，回车开始。<br>
       触屏：在棋盘上滑动转向，也可以用下方方向键。金色果子限时出现，分数更高；速度会随长度慢慢变快。
     </p>
-  </main>
+
+    <aside class="keys-help" aria-label="键盘操作">
+      <h3>⌨️ 键盘操作</h3>
+      <dl>
+        <dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>转向</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>转向（另一套）</dd>
+        <dt><kbd>空格</kbd> <kbd>P</kbd> <kbd>Esc</kbd></dt><dd>暂停 / 继续</dd>
+        <dt><kbd>回车</kbd></dt><dd>开始 / 再来一局</dd>
+      </dl>
+      <p>金色果子限时出现，分数更高；速度会随长度慢慢变快。</p>
+    </aside>  </main>
   <script src="snake.js"></script>
 </body>
 </html>

@@ -22,3 +22,13 @@ h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
 .emoji { font-size: 34px; }
 .info { display: flex; flex-direction: column; gap: 4px; }
 .info small { color: var(--muted); }
+
+/* 电脑布局：更宽的页面、更大的卡片 */
+html.layout-desktop .home { max-width: 1080px; padding: 48px 32px; }
+html.layout-desktop header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+html.layout-desktop .sub { margin-bottom: 0; }
+html.layout-desktop h1 { font-size: 34px; }
+html.layout-desktop .games { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+html.layout-desktop .card { padding: 26px 24px; gap: 18px; }
+html.layout-desktop .emoji { font-size: 48px; }
+html.layout-desktop .info strong { font-size: 18px; }

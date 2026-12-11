@@ -12,6 +12,13 @@ https://firemoon411.github.io/gamesallforme/
 | 叠叠消 | `games/stack/` | 层叠图形方块三消：点没被压住的方块放进 7 格槽位，凑齐 3 个消除；关卡递进、撤销/移出/洗牌道具；手机可玩 |
 | 贪吃蛇 | `games/snake/` | 吃果子变长，三档速度、穿墙/撞墙两种边界、限时金果、暂停、按难度保存最高分；键盘、滑动和屏幕方向键 |
 
+## 手机 / 电脑布局
+
+每个页面右上角（手机布局在页面底部）有「布局：自动 / 手机 / 电脑」切换，选择存在浏览器 localStorage 里，全站共用。
+默认「自动」：屏幕宽度 ≥ 900px 且用鼠标时用电脑布局（横向排版、更大的棋盘、显示键盘操作提示），否则用手机布局。
+
+共用代码在 `assets/layout.js`、`assets/layout.css`；页面 CSS 用 `html.layout-desktop` 写电脑布局的样式。新游戏页面在 `<head>` 里引入这两个文件即可。
+
 ## 本地运行
 
 ```bash
@@ -23,3 +30,4 @@ python3 -m http.server 8000
 
 1. 在 `games/<游戏名>/` 下放 `index.html` 及其资源。
 2. 在根目录 `index.html` 的游戏列表里加一张卡片。
+3. 在游戏页 `<head>` 引入 `../../assets/layout.css` 和 `../../assets/layout.js`，并用 `html.layout-desktop` 写电脑布局样式（可选加一个 `.keys-help` 键盘提示块）。

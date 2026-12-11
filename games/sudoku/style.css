@@ -274,3 +274,30 @@ select {
   line-height: 1.7;
   text-align: center;
 }
+
+/* ---------- 电脑布局：左边大棋盘，右边控制面板 ---------- */
+html.layout-desktop .app {
+  --board: min(640px, calc(100vh - 110px));
+  max-width: calc(var(--board) + 380px);
+  padding: 20px 24px 32px;
+  display: grid;
+  grid-template-columns: var(--board) 340px;
+  grid-template-rows: auto auto auto auto auto auto 1fr;
+  grid-template-areas:
+    "top top" "board controls" "board stats" "board tools" "board pad" "board keys" "board .";
+  column-gap: 36px;
+  align-items: start;
+}
+html.layout-desktop .topbar { grid-area: top; }
+html.layout-desktop .controls { grid-area: controls; }
+html.layout-desktop .stats { grid-area: stats; margin-bottom: 4px; }
+html.layout-desktop .board-wrap { grid-area: board; }
+html.layout-desktop .tools { grid-area: tools; margin: 10px 0 12px; }
+html.layout-desktop .pad { grid-area: pad; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+html.layout-desktop .keys-help { grid-area: keys; }
+html.layout-desktop .help { display: none; }
+html.layout-desktop .cell { font-size: calc(var(--board) / 9 * 0.46); }
+html.layout-desktop .notes span { font-size: calc(var(--board) / 27 * 0.62); }
+html.layout-desktop .pad-num { padding: 10px 0 6px; }
+html.layout-desktop .pad-num .num { font-size: 28px; }
+html.layout-desktop .stat .value { font-size: 22px; }

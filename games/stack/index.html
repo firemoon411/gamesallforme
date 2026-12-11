@@ -6,6 +6,8 @@
   <title>叠叠消 · 小游戏合集</title>
   <meta name="claude:search" content="叠叠消：一个网页堆叠消除小游戏。层层叠放的图形方块，只能点没被压住的方块，放进 7 格槽位，三个相同就消除，槽位满了就输。有撤销、移出、洗牌三种道具，关卡逐渐变难，手机可玩。Layered tile triple-matching game.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
 </head>
 <body>
   <main class="app" id="app">
@@ -42,6 +44,16 @@
       道具每关可用：撤销 2 次（拿回刚放进槽的方块）、移出 1 次（把槽里前 3 块挪到上方，之后可再点回来）、洗牌 1 次（打乱场上方块的图案）。
     </p>
 
+    <aside class="keys-help" aria-label="键盘操作">
+      <h3>⌨️ 键盘 / 鼠标操作</h3>
+      <dl>
+        <dt>鼠标点击</dt><dd>拿起没被压住的方块</dd>
+        <dt><kbd>Z</kbd></dt><dd>撤销</dd>
+        <dt><kbd>X</kbd></dt><dd>移出槽里前 3 块</dd>
+        <dt><kbd>S</kbd></dt><dd>洗牌</dd>
+        <dt><kbd>R</kbd></dt><dd>重开</dd>
+      </dl>
+    </aside>
     <div id="overlay" class="overlay" hidden>
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
         <h2 id="dlg-title"></h2>

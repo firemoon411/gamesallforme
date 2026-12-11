@@ -91,3 +91,21 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .pad { display: none; }
 }
+
+/* ---------- 电脑布局：左边大棋盘，右边分数和键盘提示 ---------- */
+html.layout-desktop .app {
+  max-width: 1040px; padding: 20px 24px 32px;
+  display: grid; grid-template-columns: auto 280px;
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas: "top top" "board stats" "board keys" "board pad";
+  column-gap: 32px; align-items: start; justify-content: center;
+}
+html.layout-desktop .topbar { grid-area: top; }
+html.layout-desktop .stats { grid-area: stats; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+html.layout-desktop .stat { padding: 12px 6px; }
+html.layout-desktop .value { font-size: 24px; }
+html.layout-desktop .value.small { font-size: 18px; line-height: 30px; }
+html.layout-desktop .board-wrap { grid-area: board; margin: 0; width: min(calc(100vh - 110px), 680px); min-width: 320px; }
+html.layout-desktop .keys-help { grid-area: keys; }
+html.layout-desktop .pad { grid-area: pad; }
+html.layout-desktop .help { display: none; }

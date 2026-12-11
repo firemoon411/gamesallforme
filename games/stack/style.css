@@ -117,3 +117,22 @@ body {
 .dialog h2 { margin: 0 0 8px; font-size: 19px; }
 .dialog p { margin: 0 0 16px; font-size: 14px; color: var(--muted); line-height: 1.6; }
 .dlg-btns { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- 电脑布局：左边方块堆，右边槽位、道具和提示 ---------- */
+html.layout-desktop .app {
+  max-width: 1180px; padding: 20px 24px 32px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 480px;
+  grid-template-rows: auto auto auto auto auto auto auto 1fr;
+  grid-template-areas: "top top" "board status" "board hold" "board tray" "board tools" "board keys" "board help" "board .";
+  column-gap: 32px; align-items: start;
+}
+html.layout-desktop .topbar { grid-area: top; }
+html.layout-desktop .status { grid-area: status; margin-bottom: 0; }
+html.layout-desktop .pill { font-size: 15px; padding: 5px 16px; }
+html.layout-desktop .board-wrap { grid-area: board; padding: 14px; }
+html.layout-desktop .hold { grid-area: hold; }
+html.layout-desktop .tray-wrap { grid-area: tray; margin-top: 14px; }
+html.layout-desktop .tools { grid-area: tools; margin-top: 18px; }
+html.layout-desktop .tool { height: 62px; font-size: 14px; }
+html.layout-desktop .keys-help { grid-area: keys; margin-top: 18px; }
+html.layout-desktop .help { grid-area: help; }
