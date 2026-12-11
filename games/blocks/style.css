@@ -78,3 +78,21 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .pad { display: none; }
 }
+
+/* ---------- 电脑布局：更大的棋盘，右侧键盘提示 ---------- */
+html.layout-desktop .app {
+  max-width: 980px; padding: 20px 24px 32px;
+  display: grid; grid-template-columns: auto 280px; grid-template-areas: "top top" "stage keys" "pad keys";
+  column-gap: 32px; align-items: start; justify-content: center;
+}
+html.layout-desktop .topbar { grid-area: top; }
+html.layout-desktop .stage { grid-area: stage; gap: 16px; }
+html.layout-desktop .pad { grid-area: pad; }
+html.layout-desktop .keys-help { grid-area: keys; }
+html.layout-desktop .help { display: none; }
+html.layout-desktop .board-wrap { width: min(calc((100vh - 110px) / 2), 420px); min-width: 220px; }
+html.layout-desktop .side { width: 120px; gap: 12px; }
+html.layout-desktop .panel { padding: 10px; }
+html.layout-desktop .panel canvas { width: 90px; }
+html.layout-desktop .label { font-size: 13px; }
+html.layout-desktop .value { font-size: 22px; }

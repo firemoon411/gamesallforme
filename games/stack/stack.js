@@ -386,16 +386,26 @@
 
   // ---------- 尺寸适配 ----------
   function fit() {
-    const wrapW = board.parentElement.clientWidth - 16;
-    const reserved = 330; // 顶栏、槽位、道具等
+    const desk = document.documentElement.classList.contains('layout-desktop');
+    const wrapW = board.parentElement.clientWidth - (desk ? 28 : 16);
+    const reserved = desk ? 135 : 330; // 手机：顶栏、槽位、道具等都在棋盘下方；电脑：只有顶栏
     const availH = Math.max(220, window.innerHeight - reserved);
     const bw = Math.min(wrapW, availH * W / (H + 0.3));
     board.style.width = bw + 'px';
     const trayW = trayEl.parentElement.clientWidth - 12;
-    const size = Math.min(bw * 2 / W * 1.05, (trayW - 4 * (TRAY - 1)) / TRAY, 60);
+    const size = Math.min(desk ? 64 : bw * 2 / W * 1.05, (trayW - 4 * (TRAY - 1)) / TRAY, desk ? 64 : 60);
     app.style.setProperty('--tile-size', Math.floor(size) + 'px');
   }
   window.addEventListener('resize', fit);
+
+  // ---------- 键盘快捷键（电脑布局有提示） ----------
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !overlay.hidden) return;
+    const id = { z: 't-undo', x: 't-out', s: 't-shuffle', r: 'restart' }[e.key.toLowerCase()];
+    if (!id) return;
+    const btn = $(id);
+    if (!btn.disabled) { e.preventDefault(); btn.click(); }
+  });
 
   startLevel(level);
   over = true; render();

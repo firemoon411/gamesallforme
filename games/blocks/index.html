@@ -6,6 +6,8 @@
   <title>方块消除 · 小游戏合集</title>
   <meta name="claude:search" content="一个网页下落方块消除小游戏：移动和旋转下落的方块，填满一整行即可消除得分，等级越高下落越快。支持暂存、下一个预览、落点投影，键盘和触屏都能玩，支持深色模式。Falling block line-clearing game.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
 </head>
 <body>
   <main class="app">
@@ -59,6 +61,20 @@
       键盘：← → 移动，↑ 或 X 顺时针旋转，Z 逆时针旋转，↓ 加速，空格直接落下，C 暂存，P / Esc 暂停。<br>
       触屏：点棋盘旋转，左右滑动移动，下滑加速，快速下划直接落下；也可以用下方按键。
     </p>
+
+    <aside class="keys-help" aria-label="键盘操作">
+      <h3>⌨️ 键盘操作</h3>
+      <dl>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>左右移动</dd>
+        <dt><kbd>↑</kbd> <kbd>X</kbd></dt><dd>顺时针旋转</dd>
+        <dt><kbd>Z</kbd></dt><dd>逆时针旋转</dd>
+        <dt><kbd>↓</kbd></dt><dd>加速下落</dd>
+        <dt><kbd>空格</kbd></dt><dd>直接落下</dd>
+        <dt><kbd>C</kbd></dt><dd>暂存 / 换出</dd>
+        <dt><kbd>P</kbd> <kbd>Esc</kbd></dt><dd>暂停 / 继续</dd>
+      </dl>
+      <p>填满一整行即可消除，一次消得越多分越高；等级越高下落越快。</p>
+    </aside>
   </main>
   <script src="blocks.js"></script>
 </body>
