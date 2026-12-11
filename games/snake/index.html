@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>贪吃蛇 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页贪吃蛇小游戏：控制小蛇吃果子变长，撞到自己（或墙）就结束。三档速度、可选穿墙模式、暂停、按难度保存最高分，键盘、滑动和屏幕方向键都能玩，支持深色模式。Snake game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>贪吃蛇</h1>
+      <button id="pause" type="button" class="btn small" disabled>⏸ 暂停</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span class="label">分数</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">长度</span><span id="length" class="value">3</span></div>
+      <div class="stat"><span class="label">最高</span><span id="best" class="value">0</span></div>
+      <div class="stat"><span class="label">难度</span><span id="mode" class="value small">普通</span></div>
+    </section>
+
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board" width="420" height="420" aria-label="游戏区域"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="dialog">
+          <h2 id="overlay-title">贪吃蛇</h2>
+          <p id="overlay-text">吃掉果子让小蛇变长，别咬到自己。</p>
+          <div id="setup" class="setup">
+            <div class="group">
+              <span class="label">速度</span>
+              <div class="seg" id="speed-seg">
+                <button type="button" data-speed="slow">慢</button>
+                <button type="button" data-speed="normal">普通</button>
+                <button type="button" data-speed="fast">快</button>
+              </div>
+            </div>
+            <div class="group">
+              <span class="label">边界</span>
+              <div class="seg" id="wall-seg">
+                <button type="button" data-wall="wrap">穿墙</button>
+                <button type="button" data-wall="solid">撞墙结束</button>
+              </div>
+            </div>
+          </div>
+          <div class="dialog-btns">
+            <button id="overlay-alt" type="button" class="btn" hidden>重新开始</button>
+            <button id="overlay-btn" type="button" class="btn primary">开始游戏</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="pad" aria-label="触屏方向键">
+      <button type="button" class="key up" data-dir="up" aria-label="向上">▲</button>
+      <button type="button" class="key left" data-dir="left" aria-label="向左">◀</button>
+      <button type="button" class="key mid" data-act="pause" aria-label="暂停">⏸</button>
+      <button type="button" class="key right" data-dir="right" aria-label="向右">▶</button>
+      <button type="button" class="key down" data-dir="down" aria-label="向下">▼</button>
+    </section>
+
+    <p class="help">
+      键盘：方向键或 WASD 转向，空格 / P / Esc 暂停，回车开始。<br>
+      触屏：在棋盘上滑动转向，也可以用下方方向键。金色果子限时出现，分数更高；速度会随长度慢慢变快。
+    </p>
+  </main>
+  <script src="snake.js"></script>
+</body>
+</html>
