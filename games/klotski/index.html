@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>华容道 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页华容道小游戏，两种玩法：数字华容道（3×3、4×4、5×5 数字滑块拼图，滑动数字按顺序排好）和经典华容道（大小不同的方块，把 2×2 的曹操从下方出口移出，9 个经典布局）。点击、滑动、方向键操作，步数和计时、撤销、每关最佳成绩本地保存；支持手机/电脑布局和深色模式。Sliding puzzle / 15 puzzle / Klotski.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>华容道</h1>
+      <button id="restart" type="button" class="btn small">↻ 重开</button>
+    </header>
+
+    <section class="panel">
+      <div class="seg modes" role="group" aria-label="玩法">
+        <button type="button" data-mode="num">🔢 数字华容道</button>
+        <button type="button" data-mode="kl">🏯 经典华容道</button>
+      </div>
+      <div class="seg sizes" id="sizes" role="group" aria-label="大小">
+        <button type="button" data-size="3">3×3</button>
+        <button type="button" data-size="4">4×4</button>
+        <button type="button" data-size="5">5×5</button>
+      </div>
+      <label class="levels" id="levels-wrap">
+        <span class="label">布局</span>
+        <select id="levels" aria-label="经典布局"></select>
+      </label>
+      <div class="stats">
+        <div class="stat"><span class="label">步数</span><span id="moves" class="value">0</span></div>
+        <div class="stat"><span class="label">用时</span><span id="time" class="value">0:00</span></div>
+        <div class="stat"><span class="label" id="goal-label">最少</span><span id="goal" class="value">–</span></div>
+        <button id="undo" type="button" class="stat tool"><span class="label">撤销</span><span class="value">↶</span></button>
+      </div>
+      <div class="best" id="best">本关最佳：还没有记录</div>
+    </section>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board" id="board" aria-label="棋盘"></div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="dialog">
+          <h2 id="overlay-title">标题</h2>
+          <p id="overlay-text">说明</p>
+          <div class="dialog-btns">
+            <button id="overlay-alt" type="button" class="btn">取消</button>
+            <button id="overlay-btn" type="button" class="btn primary">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="help" id="help"></p>
+
+    <aside class="keys-help" aria-label="键盘和鼠标操作">
+      <h3>⌨️ 键盘 / 鼠标操作</h3>
+      <dl>
+        <dt>🖱 点击 / 拖动</dt><dd id="kh-mouse">移动方块</dd>
+        <dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd id="kh-arrow">移动方块</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>同方向键</dd>
+        <dt id="kh-tab-k"><kbd>Tab</kbd></dt><dd id="kh-tab">换一个选中的方块</dd>
+        <dt><kbd>Z</kbd> <kbd>⌫</kbd></dt><dd>撤销一步</dd>
+        <dt><kbd>M</kbd></dt><dd>切换玩法</dd>
+        <dt><kbd>R</kbd></dt><dd>重开</dd>
+        <dt><kbd>Esc</kbd></dt><dd>关闭对话框</dd>
+      </dl>
+      <p id="kh-note"></p>
+    </aside>
+  </main>
+  <script src="klotski.js"></script>
+</body>
+</html>
