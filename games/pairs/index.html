@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>连连看 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页连连看小游戏：点两个相同的几何图案，如果能用不超过两次拐弯、不穿过其它图案的线连起来就消除，消完全部过关。三档难度、倒计时、提示、洗牌、无解自动洗牌、连击、暂停，最快用时本地保存；鼠标、键盘和触屏都能玩，支持深色模式。Tile-matching connect puzzle.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>连连看</h1>
+      <button id="restart" type="button" class="btn small">↻ 重来</button>
+    </header>
+
+    <section class="panel">
+      <div class="diffs" role="group" aria-label="难度">
+        <button type="button" data-diff="easy">简单</button>
+        <button type="button" data-diff="normal">普通</button>
+        <button type="button" data-diff="hard">困难</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="label">剩余</span><span id="left" class="value">0</span></div>
+        <div class="stat"><span class="label">最快</span><span id="best" class="value">--</span></div>
+        <button id="hint" type="button" class="stat tool"><span class="label">提示</span><span class="value">💡<small id="hint-n">3</small></span></button>
+        <button id="shuffle" type="button" class="stat tool"><span class="label">洗牌</span><span class="value">🔀<small id="shuffle-n">3</small></span></button>
+        <button id="pause" type="button" class="stat tool"><span class="label">暂停</span><span class="value" id="pause-icon">⏸</span></button>
+      </div>
+      <div class="timer">
+        <div class="timer-text"><span>剩余时间</span><b id="time">0:00</b></div>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+      </div>
+    </section>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board" id="board" aria-label="游戏棋盘">
+        <div class="tiles" id="tiles"></div>
+        <svg class="lines" id="lines" aria-hidden="true"></svg>
+        <div class="cursor" id="cursor" hidden></div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="dialog">
+          <h2 id="overlay-title">标题</h2>
+          <p id="overlay-text">说明</p>
+          <div class="dialog-btns">
+            <button id="overlay-alt" type="button" class="btn">取消</button>
+            <button id="overlay-btn" type="button" class="btn primary">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="help">
+      先点一个图案，再点一个<b>相同</b>的图案：如果两者之间能画一条<b>最多拐两个弯</b>、不穿过其它图案的线（线可以绕到棋盘外圈），它们就会消除。<br>
+      在倒计时结束前消完全部图案就赢了。卡住了可以用提示或洗牌；没有可消的对子时会自动免费洗牌。
+    </p>
+
+    <aside class="keys-help" aria-label="键盘和鼠标操作">
+      <h3>⌨️ 键盘 / 鼠标操作</h3>
+      <dl>
+        <dt>🖱 点两个相同图案</dt><dd>能连通就消除</dd>
+        <dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>移动光标</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>移动光标（另一套）</dd>
+        <dt><kbd>空格</kbd> <kbd>回车</kbd></dt><dd>选中光标处的图案</dd>
+        <dt><kbd>H</kbd></dt><dd>提示一对</dd>
+        <dt><kbd>X</kbd></dt><dd>洗牌</dd>
+        <dt><kbd>P</kbd></dt><dd>暂停 / 继续</dd>
+        <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>简单 / 普通 / 困难</dd>
+        <dt><kbd>R</kbd></dt><dd>重来</dd>
+        <dt><kbd>Esc</kbd></dt><dd>取消选中 / 关闭对话框</dd>
+      </dl>
+      <p>连线最多拐两个弯，可以绕到棋盘外圈。3 秒内接连消除算连击；每局 3 次提示、3 次洗牌，无解时自动免费洗牌。</p>
+    </aside>
+  </main>
+  <script src="pairs.js"></script>
+</body>
+</html>
