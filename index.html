@@ -3,10 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b6ef5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="小游戏">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>小游戏合集</title>
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/layout.css">
   <script src="assets/layout.js"></script>
+  <script src="assets/pwa.js"></script>
 </head>
 <body>
   <main class="home">
@@ -15,6 +25,7 @@
         <h1>小游戏合集</h1>
         <p class="sub">打开即玩，无需下载</p>
       </div>
+      <button type="button" id="install-btn" class="install-btn" hidden>📲 安装到桌面</button>
     </header>
     <ul class="games">
       <!-- 新游戏：在 games/<名字>/ 下建目录，然后在这里加一张卡片 -->
