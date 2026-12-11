@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>记忆翻牌 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页记忆翻牌小游戏：每次翻开两张牌，图案相同就配对留下，不同就翻回去，记住位置把所有牌配完。三档难度（4×4、4×6、6×6）、步数和计时、每档最少步数和最快用时本地保存、暂停、重开；鼠标、键盘和触屏都能玩，支持深色模式。Memory card matching game.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>记忆翻牌</h1>
+      <button id="restart" type="button" class="btn small">↻ 重开</button>
+    </header>
+
+    <section class="panel">
+      <div class="diffs" role="group" aria-label="难度">
+        <button type="button" data-diff="easy">简单 4×4</button>
+        <button type="button" data-diff="normal">普通 4×6</button>
+        <button type="button" data-diff="hard">困难 6×6</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="label">步数</span><span id="moves" class="value">0</span></div>
+        <div class="stat"><span class="label">用时</span><span id="time" class="value">0:00</span></div>
+        <div class="stat"><span class="label">已配对</span><span id="pairs" class="value">0/8</span></div>
+        <button id="pause" type="button" class="stat tool"><span class="label">暂停</span><span class="value" id="pause-icon">⏸</span></button>
+      </div>
+      <div class="best" id="best">本档最佳：还没有记录</div>
+    </section>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board" id="board" aria-label="牌桌"></div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="dialog">
+          <h2 id="overlay-title">标题</h2>
+          <p id="overlay-text">说明</p>
+          <div class="dialog-btns">
+            <button id="overlay-alt" type="button" class="btn">取消</button>
+            <button id="overlay-btn" type="button" class="btn primary">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="help">
+      每次翻开两张牌：图案<b>相同</b>就配对成功、留在桌上；<b>不同</b>就会翻回去。<br>
+      记住每张牌的位置，用尽量少的步数（翻两张算一步）和时间把所有牌配完。
+    </p>
+
+    <aside class="keys-help" aria-label="键盘和鼠标操作">
+      <h3>⌨️ 键盘 / 鼠标操作</h3>
+      <dl>
+        <dt>🖱 点击牌</dt><dd>翻开这张牌</dd>
+        <dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>移动光标</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>移动光标（另一套）</dd>
+        <dt><kbd>空格</kbd> <kbd>回车</kbd></dt><dd>翻开光标处的牌</dd>
+        <dt><kbd>P</kbd></dt><dd>暂停 / 继续</dd>
+        <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>简单 / 普通 / 困难</dd>
+        <dt><kbd>R</kbd></dt><dd>重开</dd>
+        <dt><kbd>Esc</kbd></dt><dd>关闭对话框</dd>
+      </dl>
+      <p>翻两张算一步。两张不同时会停留一下再翻回，想快点可以直接去翻下一张。每档难度分别记录最少步数和最快用时。</p>
+    </aside>
+  </main>
+  <script src="memory.js"></script>
+</body>
+</html>
