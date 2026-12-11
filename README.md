@@ -23,6 +23,17 @@ https://firemoon411.github.io/gamesallforme/
 
 共用代码在 `assets/layout.js`、`assets/layout.css`；页面 CSS 用 `html.layout-desktop` 写电脑布局的样式。新游戏页面在 `<head>` 里引入这两个文件即可。
 
+## 安装到桌面（PWA）
+
+网站可以像 App 一样安装到手机/电脑桌面，装好后从图标打开是全屏的，断网也能玩。
+
+- 安卓 / 电脑（Chrome、Edge）：首页点「📲 安装到桌面」，或浏览器菜单里的「安装应用 / 添加到主屏幕」。
+- iPhone / iPad：用 Safari 打开，点分享按钮 →「添加到主屏幕」（首页按钮会显示步骤）。
+
+相关文件：`manifest.webmanifest`（名称、图标、主题色）、`sw.js`（离线缓存）、`assets/pwa.js`（注册缓存和安装按钮）、`assets/icons/`（图标，几何风原创）。
+
+**改了任何文件后**，把 `sw.js` 里的 `VERSION` 加 1，用户下次打开时会下载新版本、清掉旧缓存（网页本身总是先联网取最新）。
+
 ## 本地运行
 
 ```bash
@@ -35,3 +46,5 @@ python3 -m http.server 8000
 1. 在 `games/<游戏名>/` 下放 `index.html` 及其资源。
 2. 在根目录 `index.html` 的游戏列表里加一张卡片。
 3. 在游戏页 `<head>` 引入 `../../assets/layout.css` 和 `../../assets/layout.js`，并用 `html.layout-desktop` 写电脑布局样式（可选加一个 `.keys-help` 键盘提示块）。
+4. 照抄已有游戏页 `<head>` 里的 manifest / 图标 / apple-* meta 和 `../../assets/pwa.js`。
+5. 在 `sw.js` 的 `GAMES` 里加上这个游戏（目录名: js 文件名），并把 `VERSION` 加 1，离线才能玩。

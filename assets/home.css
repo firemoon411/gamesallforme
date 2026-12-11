@@ -32,3 +32,30 @@ html.layout-desktop .games { grid-template-columns: repeat(auto-fill, minmax(300
 html.layout-desktop .card { padding: 26px 24px; gap: 18px; }
 html.layout-desktop .emoji { font-size: 48px; }
 html.layout-desktop .info strong { font-size: 18px; }
+
+/* 安装到桌面（PWA） */
+.install-btn {
+  margin: -12px 0 24px; padding: 10px 18px; border: 0; border-radius: 999px;
+  background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer;
+}
+.install-btn[hidden] { display: none; }
+.install-btn:hover { filter: brightness(1.08); }
+html.layout-desktop .install-btn { margin: 0; }
+.install-tip {
+  position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .45);
+  display: flex; align-items: flex-end; justify-content: center; padding: 16px;
+}
+.it-box {
+  width: 100%; max-width: 420px; background: var(--card); color: var(--ink);
+  border-radius: 16px; padding: 20px 20px 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.it-box strong { font-size: 18px; }
+.it-box ol { margin: 12px 0 16px; padding-left: 22px; line-height: 1.9; }
+.it-warn { margin: 8px 0 0; color: #d97706; font-size: 14px; }
+.it-share { width: 18px; height: 18px; vertical-align: -3px; color: var(--accent); }
+.it-close {
+  width: 100%; padding: 10px; border: 0; border-radius: 10px;
+  background: var(--accent); color: #fff; font: inherit; cursor: pointer;
+}
+html.layout-desktop .install-tip { align-items: center; }
