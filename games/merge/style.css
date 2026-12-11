@@ -1,0 +1,135 @@
+:root {
+  --bg: #eef1f8;
+  --card: #fbfcff;
+  --ink: #1f2540;
+  --muted: #6b7290;
+  --line: #d9deee;
+  --accent: #5b5bd6;
+  --accent-ink: #ffffff;
+  --board: #c9cfe6;
+  --cell: #e3e7f4;
+  --gap: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11131d; --card: #1a1d2b; --ink: #e4e7f5; --muted: #959bb8; --line: #2b3047;
+    --accent: #8c8cff; --accent-ink: #11131d; --board: #262a3e; --cell: #31364f;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+}
+.app { max-width: 480px; margin: 0 auto; padding: 12px 12px 24px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+.topbar h1 { margin: 0; font-size: 20px; letter-spacing: 2px; }
+.back { color: var(--accent); text-decoration: none; font-size: 14px; }
+.btn {
+  font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+}
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.small { font-size: 13px; padding: 6px 12px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; color: inherit;
+}
+.label { font-size: 12px; color: var(--muted); }
+.value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.undo { cursor: pointer; }
+.undo:disabled { opacity: .45; cursor: default; }
+.undo:not(:disabled):active { background: var(--accent); color: var(--accent-ink); }
+.undo:not(:disabled):active .label { color: inherit; }
+.gain {
+  position: absolute; right: 6px; top: 2px; font-size: 12px; font-weight: 700; color: var(--accent);
+  opacity: 0; pointer-events: none;
+}
+.gain.show { animation: gain .7s ease-out; }
+@keyframes gain { 0% { opacity: 1; transform: translateY(6px); } 100% { opacity: 0; transform: translateY(-14px); } }
+
+.board-wrap {
+  position: relative; margin: 0 auto;
+  width: min(100%, calc(100vh - 220px)); min-width: 260px;
+  touch-action: none;
+}
+.board {
+  position: relative; aspect-ratio: 1 / 1; width: 100%;
+  padding: var(--gap); border-radius: 20px; background: var(--board);
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: var(--gap);
+  box-shadow: 0 8px 24px rgba(40, 45, 90, .14);
+}
+.cell { border-radius: 14px; background: var(--cell); }
+
+/* 方块：用 --r / --c 定位，transform 过渡实现滑动 */
+.tile {
+  position: absolute; left: var(--gap); top: var(--gap);
+  width: calc((100% - 5 * var(--gap)) / 4); height: calc((100% - 5 * var(--gap)) / 4);
+  transform: translate(calc(var(--c) * (100% + var(--gap))), calc(var(--r) * (100% + var(--gap))));
+  transition: transform 110ms ease-in-out;
+  z-index: 1;
+}
+.tile.merged-away { z-index: 0; }
+.tile .face {
+  width: 100%; height: 100%; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-variant-numeric: tabular-nums; font-size: var(--fs, 32px);
+  background: var(--t-bg); color: var(--t-ink);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12);
+}
+.tile.new .face { animation: appear 160ms ease-out 90ms backwards; }
+.tile.pop .face { animation: pop 180ms ease-out 90ms backwards; }
+@keyframes appear { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+/* 配色：从薄荷绿 → 青 → 蓝 → 紫 → 品红 → 珊瑚 → 金 */
+.v2    { --t-bg: #d6f5e8; --t-ink: #1f4d3d; }
+.v4    { --t-bg: #a9ebd4; --t-ink: #17463a; }
+.v8    { --t-bg: #5fd3c4; --t-ink: #0f3b38; }
+.v16   { --t-bg: #33b5d6; --t-ink: #ffffff; }
+.v32   { --t-bg: #3d8bea; --t-ink: #ffffff; }
+.v64   { --t-bg: #5b5bd6; --t-ink: #ffffff; }
+.v128  { --t-bg: #8a4fdc; --t-ink: #ffffff; }
+.v256  { --t-bg: #b743cf; --t-ink: #ffffff; }
+.v512  { --t-bg: #df3f9e; --t-ink: #ffffff; }
+.v1024 { --t-bg: #f25a6c; --t-ink: #ffffff; }
+.v2048 { --t-bg: #ffb02e; --t-ink: #3b2400; box-shadow: 0 0 18px rgba(255, 176, 46, .7); border-radius: 14px; }
+.vbig  { --t-bg: #262a44; --t-ink: #ffd166; }
+
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5;
+  background: rgba(20, 22, 45, .5); backdrop-filter: blur(2px); border-radius: 20px;
+}
+.overlay[hidden] { display: none; }
+.dialog {
+  background: var(--card); border-radius: 16px; padding: 18px 16px; margin: 10px; max-width: 300px; width: 100%;
+  text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.dialog h2 { margin: 0 0 6px; font-size: 19px; }
+.dialog p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.dialog-btns { display: flex; gap: 8px; justify-content: center; }
+.dialog-btns [hidden] { display: none; }
+
+.help { margin: 14px 4px 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- 电脑布局：左边大棋盘，右边分数和键盘提示 ---------- */
+html.layout-desktop .app {
+  max-width: 1040px; padding: 20px 24px 32px;
+  display: grid; grid-template-columns: auto 280px;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "top top" "board stats" "board keys";
+  column-gap: 32px; align-items: start; justify-content: center;
+}
+html.layout-desktop .topbar { grid-area: top; }
+html.layout-desktop .stats { grid-area: stats; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+html.layout-desktop .stat { padding: 12px 6px; }
+html.layout-desktop .value { font-size: 24px; }
+html.layout-desktop .board-wrap { grid-area: board; margin: 0; width: min(calc(100vh - 110px), 620px); min-width: 340px; }
+html.layout-desktop .keys-help { grid-area: keys; }
+html.layout-desktop .help { display: none; }
+html.layout-desktop { --gap: 14px; }
