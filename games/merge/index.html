@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>翻倍合合 · 小游戏合集</title>
+  <meta name="claude:search" content="一个网页数字合并小游戏（2048 类）：滑动 4×4 棋盘，相同数字碰在一起合并翻倍，目标拼出 2048。分数和最高分本地保存、可撤销一步、自动存档，键盘方向键/WASD 和触屏滑动都能玩，支持深色模式。Number merge sliding puzzle.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/layout.css">
+  <script src="../../assets/layout.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../../" aria-label="返回游戏列表">← 游戏列表</a>
+      <h1>翻倍合合</h1>
+      <button id="restart" type="button" class="btn small">↻ 重开</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span class="label">分数</span><span id="score" class="value">0</span><span id="gain" class="gain"></span></div>
+      <div class="stat"><span class="label">最高</span><span id="best" class="value">0</span></div>
+      <div class="stat"><span class="label">最大块</span><span id="max" class="value">2</span></div>
+      <button id="undo" type="button" class="stat undo" disabled><span class="label">撤销</span><span class="value">↶</span></button>
+    </section>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board" id="board" aria-label="游戏棋盘"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="dialog">
+          <h2 id="overlay-title">标题</h2>
+          <p id="overlay-text">说明</p>
+          <div class="dialog-btns">
+            <button id="overlay-alt" type="button" class="btn">取消</button>
+            <button id="overlay-btn" type="button" class="btn primary">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="help">
+      在棋盘上滑动，所有方块一起朝那个方向移动；两个相同数字碰到一起会合并成它们的和。拼出 <b>2048</b> 就赢了，之后还可以继续挑战更大的数。<br>
+      每步可以撤销一次；进度自动保存，关掉页面下次接着玩。
+    </p>
+
+    <aside class="keys-help" aria-label="键盘操作">
+      <h3>⌨️ 键盘操作</h3>
+      <dl>
+        <dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>移动方块</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>移动（另一套）</dd>
+        <dt><kbd>Z</kbd> <kbd>Backspace</kbd></dt><dd>撤销一步</dd>
+        <dt><kbd>R</kbd></dt><dd>重开一局</dd>
+        <dt><kbd>回车</kbd> <kbd>Esc</kbd></dt><dd>确认 / 关闭对话框</dd>
+      </dl>
+      <p>相同数字碰到一起合并翻倍，目标拼出 2048。每步可撤销一次，进度自动保存。</p>
+    </aside>
+  </main>
+  <script src="merge.js"></script>
+</body>
+</html>
